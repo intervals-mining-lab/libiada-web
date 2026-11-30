@@ -8,7 +8,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using SystemTask = Task;
 
@@ -55,7 +55,7 @@ public class BatchGenesImportController : AbstractResultController
                                   .AddSequenceTypes(onlyGenetic: true)
                                   .AddGroups(onlyGenetic: true)
                                   .Build();
-        ViewBag.data = JsonConvert.SerializeObject(data);
+        ViewBag.data = JsonSerializer.Serialize(data);
 
         return View();
     }
@@ -129,7 +129,7 @@ public class BatchGenesImportController : AbstractResultController
 
             var result = new Dictionary<string, object> { { "result", importResults } };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

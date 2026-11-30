@@ -8,7 +8,7 @@ using Libiada.Web.Extensions;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 [Authorize(Roles = "Admin")]
 public class BatchMusicImportController : AbstractResultController
@@ -114,7 +114,7 @@ public class BatchMusicImportController : AbstractResultController
 
             var result = new Dictionary<string, object> { { "result", importResults } };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
 
         });
     }

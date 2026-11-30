@@ -3,7 +3,7 @@
 using Libiada.Database.Tasks;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The music files controller.
@@ -80,7 +80,7 @@ public class MusicFilesController : AbstractResultController
 
             var result = new Dictionary<string, object>() { { "data", data } };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

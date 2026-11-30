@@ -11,7 +11,7 @@ using Libiada.Web.Extensions;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The DNA transformation controller.
@@ -63,7 +63,7 @@ public class GeneticSequencesTransformationController : AbstractResultController
                                   .AddSequenceTypes()
                                   .AddGroups()
                                   .Build();
-        ViewBag.data = JsonConvert.SerializeObject(data);
+        ViewBag.data = JsonSerializer.Serialize(data);
         return View();
     }
 
@@ -172,7 +172,7 @@ public class GeneticSequencesTransformationController : AbstractResultController
 
             var result = new Dictionary<string, object> { { "result", importResults } };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

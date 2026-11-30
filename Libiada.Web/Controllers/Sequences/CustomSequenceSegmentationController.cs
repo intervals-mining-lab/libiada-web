@@ -8,7 +8,7 @@ using Libiada.Segmenter.Model.Threshold;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using System.Globalization;
 
@@ -33,7 +33,7 @@ public class CustomSequenceSegmentationController : AbstractResultController
     /// </returns>
     public ActionResult Index()
     {
-        ViewBag.data = JsonConvert.SerializeObject(new Dictionary<string, object>
+        ViewBag.data = JsonSerializer.Serialize(new Dictionary<string, object>
         {
             { "thresholds", Extensions.EnumExtensions.GetSelectList<Threshold>() },
             { "segmentationCriteria", Extensions.EnumExtensions.GetSelectList<SegmentationCriterion>() },
@@ -115,7 +115,7 @@ public class CustomSequenceSegmentationController : AbstractResultController
                 { "result", results }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

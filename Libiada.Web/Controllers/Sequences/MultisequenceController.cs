@@ -6,7 +6,7 @@ using Libiada.Database.Models.Repositories.Sequences;
 
 using Libiada.Web.Helpers;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using static Database.Models.Repositories.Sequences.MultisequenceRepository;
 
@@ -55,7 +55,7 @@ public class MultisequenceController : Controller
                                   .AddSequenceTypes()
                                   .AddGroups()
                                   .Build();
-        ViewBag.data = JsonConvert.SerializeObject(data);
+        ViewBag.data = JsonSerializer.Serialize(data);
 
         return View();
     }
@@ -156,7 +156,7 @@ public class MultisequenceController : Controller
                                   .Build();
         //TODO: refactor this
         data.Add("multisequenceNumbers", multisequence.ResearchObjects.Select(m => new { m.Id, m.MultisequenceNumber }));
-        ViewBag.data = JsonConvert.SerializeObject(data);
+        ViewBag.data = JsonSerializer.Serialize(data);
 
         return View(multisequence);
     }
@@ -210,7 +210,7 @@ public class MultisequenceController : Controller
                                   .Build();
         //TODO: refactor this
         data.Add("multisequenceNumbers", multisequence.ResearchObjects.Select(m => new { m.Id, m.MultisequenceNumber }));
-        ViewBag.data = JsonConvert.SerializeObject(data);
+        ViewBag.data = JsonSerializer.Serialize(data);
 
         return View(multisequence);
 
@@ -346,7 +346,7 @@ public class MultisequenceController : Controller
                                         .ToArray() }
             };
 
-        string data = JsonConvert.SerializeObject(groupingResult);
+        string data = JsonSerializer.Serialize(groupingResult);
 
         return data;
     }

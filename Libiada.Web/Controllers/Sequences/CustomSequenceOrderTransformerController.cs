@@ -12,7 +12,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using EnumExtensions = Core.Extensions.EnumExtensions;
 
@@ -43,7 +43,7 @@ public class CustomSequenceOrderTransformerController : AbstractResultController
         var viewData = viewDataBuilder.AddOrderTransformations()
                                       .AddImageTransformers()
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -124,7 +124,7 @@ public class CustomSequenceOrderTransformerController : AbstractResultController
                 { "iterationsCount", iterationsCount }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

@@ -9,7 +9,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The accordance calculation controller.
@@ -72,7 +72,7 @@ public class AccordanceCalculationController : AbstractResultController
                                       .AddGroups()
                                       .AddCharacteristicsData(CharacteristicCategory.Accordance)
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -227,7 +227,7 @@ public class AccordanceCalculationController : AbstractResultController
                     throw new ArgumentException("Calculation type is not implemented", nameof(calculationType));
             }
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

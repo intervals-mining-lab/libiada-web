@@ -10,7 +10,7 @@ using Libiada.Database.Tasks;
 
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 [Authorize(Roles = "Admin")]
 public class NcbiNuccoreSearchController : AbstractResultController
@@ -62,12 +62,12 @@ public class NcbiNuccoreSearchController : AbstractResultController
             List<NuccoreObject> searchResults = ncbiHelper.ExecuteESummaryRequest(searchQuery, importPartial);
 
             List<NuccoreObject> unfilteredSearchResults;
-            List<NuccoreObject> filteresOutSearchResults = searchResults;
+            List<NuccoreObject> filteredOutSearchResults = searchResults;
             string[] accessions;
             if (!importPartial)
             {
                 unfilteredSearchResults = ncbiHelper.ExecuteESummaryRequest(searchQuery, true);
-                filteresOutSearchResults = unfilteredSearchResults.Except(searchResults).ToList();
+                filteredOutSearchResults = unfilteredSearchResults.Except(searchResults).ToList();
                 accessions = unfilteredSearchResults.Select(no => no.AccessionVersion.Split('.')[0]).Distinct().ToArray();
             }
             else
@@ -105,14 +105,14 @@ public class NcbiNuccoreSearchController : AbstractResultController
 
             if (!importPartial)
             {
-                filteresOutSearchResults = filteresOutSearchResults
+                filteredOutSearchResults = filteredOutSearchResults
                                         .Where(sr => !existingAccessions.Contains(sr.AccessionVersion.Split('.')[0]))
                                         .ToList();
-                foreach (NuccoreObject filteresOutSearchResult in filteresOutSearchResults)
+                foreach (NuccoreObject filteredOutSearchResult in filteredOutSearchResults)
                 {
                     results.Add(new ResearchObjectImportResult()
                     {
-                        ResearchObjectName = $"{filteresOutSearchResult.Title} | {filteresOutSearchResult.AccessionVersion}",
+                        ResearchObjectName = $"{filteredOutSearchResult.Title} | {filteredOutSearchResult.AccessionVersion}",
                         Result = "Filtered out",
                         Status = "Error"
                     });
@@ -123,7 +123,7 @@ public class NcbiNuccoreSearchController : AbstractResultController
 
             var result = new Dictionary<string, object> { { "result", results }, { "accessions", accessions } };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

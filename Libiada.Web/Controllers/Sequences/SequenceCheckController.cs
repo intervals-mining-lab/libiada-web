@@ -7,7 +7,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using System.Text;
 
@@ -51,7 +51,7 @@ public class SequenceCheckController : AbstractResultController
                                       .AddSequenceTypes(onlyGenetic: true)
                                       .AddGroups(onlyGenetic: true)
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -120,7 +120,7 @@ public class SequenceCheckController : AbstractResultController
                             externalSequenceName,
                             $"Alphabet sizes are not equal. In db - {dbSequence.Alphabet.Cardinality}. In file - {sequence.Alphabet.Cardinality}");
 
-                        return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+                        return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
                     }
 
                     for (int i = 0; i < sequence.Alphabet.Cardinality; i++)
@@ -131,7 +131,7 @@ public class SequenceCheckController : AbstractResultController
                                 dbSequenceName,
                                 externalSequenceName,
                                 $"{i} elements in alphabet are not equal. In db - {dbSequence.Alphabet[i]}. In file - {sequence.Alphabet[i]}");
-                            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+                            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
                         }
                     }
 
@@ -142,7 +142,7 @@ public class SequenceCheckController : AbstractResultController
                             dbSequenceName,
                             externalSequenceName,
                             $"Sequence length in db {dbSequence.Length}, and sequence length from file {sequence.Length}");
-                        return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+                        return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
                     }
 
                     int[] libiadaOrder = sequence.Order;
@@ -156,7 +156,7 @@ public class SequenceCheckController : AbstractResultController
                                 dbSequenceName,
                                 externalSequenceName,
                                 $"{j} sequences elements are not equal. In db {databaseOrder[j]}. In file {libiadaOrder[j]}");
-                            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+                            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
                         }
                     }
 
@@ -166,7 +166,7 @@ public class SequenceCheckController : AbstractResultController
                         "Sequences are equal and not equal at the same time.");
                 }
 
-                return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+                return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
             }
             finally
             {

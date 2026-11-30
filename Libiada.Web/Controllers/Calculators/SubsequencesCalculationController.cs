@@ -9,7 +9,7 @@ using Libiada.Web.Extensions;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The subsequences calculation controller.
@@ -54,7 +54,7 @@ public class SubsequencesCalculationController : AbstractResultController
                                       .AddGroups(onlyGenetic: true)
                                       .AddFeatures()
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -136,7 +136,7 @@ public class SubsequencesCalculationController : AbstractResultController
                 { "characteristicsList", subsequencesCharacteristicsList }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

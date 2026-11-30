@@ -1,9 +1,10 @@
 ﻿namespace Libiada.Web.Controllers;
 
 using Libiada.Web.Extensions;
+using Libiada.Web.Models;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The task manager web api controller.
@@ -79,11 +80,12 @@ public class TaskManagerApiController(LibiadaDatabaseEntities db, IConfiguration
             // TODO: check if GetTaskData returns json with error
             string taskData = GetTaskData(taskId, filtered ? "filteredSimilarityMatrix" : "similarityMatrix");
 
-            var similarityMatrix = JsonConvert.DeserializeObject<List<(int firstSubsequenceIndex, int secondSubsequenceIndex, double difference)>[,]>(taskData);
+            SimilarityMatrixEntry[][][] similarityMatrix = JsonSerializer.Deserialize<SimilarityMatrixEntry[][][]>(taskData)
+                ?? throw new JsonException("Similarity matrix is empty.");
 
-            List<(int firstSubsequenceIndex, int secondSubsequenceIndex, double difference)> result = similarityMatrix[firstIndex, secondIndex];
+            SimilarityMatrixEntry[] result = similarityMatrix[firstIndex][secondIndex];
 
-            return JsonConvert.SerializeObject(result);
+            return JsonSerializer.Serialize(result);
         }
         catch (Exception ex)
         {
@@ -94,7 +96,7 @@ public class TaskManagerApiController(LibiadaDatabaseEntities db, IConfiguration
                 message += $"{Environment.NewLine} {ex.Message}";
             }
 
-            return JsonConvert.SerializeObject(new { Status = "Error", Message = message });
+            return JsonSerializer.Serialize(new { Status = "Error", Message = message });
         }
     }
 
@@ -141,7 +143,7 @@ public class TaskManagerApiController(LibiadaDatabaseEntities db, IConfiguration
         try
         {
             var response = new { applicationServerKey = configuration["PublicVapidKey"] ?? throw new Exception($"PublicVapidKey is not found in configuration.") };
-            return JsonConvert.SerializeObject(response);
+            return JsonSerializer.Serialize(response);
         }
         catch (Exception ex)
         {
@@ -152,7 +154,7 @@ public class TaskManagerApiController(LibiadaDatabaseEntities db, IConfiguration
                 message += $"{Environment.NewLine} {ex.Message}";
             }
 
-            return JsonConvert.SerializeObject(new { Status = "Error", Message = message });
+            return JsonSerializer.Serialize(new { Status = "Error", Message = message });
         }
     }
 
@@ -186,7 +188,7 @@ public class TaskManagerApiController(LibiadaDatabaseEntities db, IConfiguration
                 message += $"{Environment.NewLine} {ex.Message}";
             }
 
-            return JsonConvert.SerializeObject(new { Status = "Error", Message = message });
+            return JsonSerializer.Serialize(new { Status = "Error", Message = message });
         }
     }
 }

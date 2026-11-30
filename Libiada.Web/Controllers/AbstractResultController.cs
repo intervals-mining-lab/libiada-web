@@ -3,7 +3,7 @@
 using Libiada.Database.Tasks;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// Abstract parent controller for all tasks controllers (calculators, etc.).
@@ -49,10 +49,7 @@ public abstract class AbstractResultController : Controller
             }
             else if (taskStatus == TaskState.Error)
             {
-                ViewBag.Error = true;
-
-                ViewBag.Error = JsonConvert.DeserializeObject(taskManager.GetTaskData(id, "Error"));
-
+                ViewBag.Error = JsonSerializer.Deserialize<Error>(taskManager.GetTaskData(id, "Error"));
             }
         }
         catch (Exception e)
@@ -81,4 +78,8 @@ public abstract class AbstractResultController : Controller
         long taskId = taskManager.CreateTask(action, taskType);
         return RedirectToAction("Index", "TaskManager", new { id = taskId });
     }
+
+
 }
+
+internal record Error(string Message, string StackTrace);

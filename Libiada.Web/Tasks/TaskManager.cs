@@ -8,7 +8,7 @@ using Libiada.Web.Helpers;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.SignalR;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using System.Runtime.CompilerServices;
 using System.Security.Claims;
@@ -425,7 +425,7 @@ public class TaskManager : ITaskManager
                 TaskResult taskResult = new TaskResult
                 {
                     Key = "Error",
-                    Value = JsonConvert.SerializeObject(error),
+                    Value = JsonSerializer.Serialize(error),
                     TaskId = taskData.Id
                 };
                 using var db = dbFactory.CreateDbContext();

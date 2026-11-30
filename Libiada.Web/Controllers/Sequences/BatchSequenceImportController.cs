@@ -11,7 +11,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Extensions;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 
 /// <summary>
@@ -170,7 +170,7 @@ public class BatchSequenceImportController : AbstractResultController
 
             var result = new Dictionary<string, object> { { "result", importResults } };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 

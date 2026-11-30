@@ -29,9 +29,14 @@ interface SimilarityData {
 }
 
 interface EqualElement {
-    Item1: number;
-    Item2: number;
-    Item3: number;
+    FirstSubsequenceIndex: number;
+    SecondSubsequenceIndex: number;
+    Difference: number;
+
+    // "Item" properties are here to prevent old calculation tasks from breaking
+    Item1?: number;
+    Item2?: number;
+    Item3?: number;
     filtersVisible: boolean[];
 }
 
@@ -142,11 +147,11 @@ export default function SubsequencesComparerResultController() {
                 for (let j = 0; j < $scope.filters.length; j++) {
                     let filterValue: string = $scope.filters[j].value.toUpperCase();
 
-                    let firstSubsequenceIndex: number = elements[i].Item1;
+                    let firstSubsequenceIndex: number = elements[i].FirstSubsequenceIndex ?? elements[i].Item1;
                     let firstVisible: boolean = $scope.isAttributeEqual($scope.firstResearchObjectIndex, firstSubsequenceIndex, "product", filterValue);
                     firstVisible = firstVisible || $scope.isAttributeEqual($scope.firstResearchObjectIndex, firstSubsequenceIndex, "locus_tag", filterValue);
 
-                    let secondSubsequenceIndex: number = elements[i].Item2;
+                    let secondSubsequenceIndex: number = elements[i].SecondSubsequenceIndex ?? elements[i].Item2;
                     let secondVisible: boolean = $scope.isAttributeEqual($scope.secondResearchObjectIndex, secondSubsequenceIndex, "product", filterValue);
                     secondVisible = secondVisible || $scope.isAttributeEqual($scope.secondResearchObjectIndex, secondSubsequenceIndex, "locus_tag", filterValue);
 

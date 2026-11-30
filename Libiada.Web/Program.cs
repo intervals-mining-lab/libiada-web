@@ -49,7 +49,7 @@ DbProviderFactories.RegisterFactory("Npgsql", NpgsqlFactory.Instance);
 
 // Add services to the container.
 
-//Adding db context factory also automaticly adds db context 
+//Adding db context factory also automatically adds db context
 builder.Services.AddDbContextFactory<LibiadaDatabaseEntities>(options => options.UseNpgsql(connectionString));
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();

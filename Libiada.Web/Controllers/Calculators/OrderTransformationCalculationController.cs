@@ -14,7 +14,7 @@ using Libiada.Web.Tasks;
 
 using Microsoft.EntityFrameworkCore;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using EnumExtensions = Core.Extensions.EnumExtensions;
 
@@ -65,7 +65,7 @@ public class OrderTransformationCalculationController : AbstractResultController
                                                          .AddGroups()
                                                          .AddCharacteristicsData(CharacteristicCategory.Full)
                                                          .Build();
-        ViewBag.data = JsonConvert.SerializeObject(data);
+        ViewBag.data = JsonSerializer.Serialize(data);
         return View();
     }
 
@@ -201,7 +201,7 @@ public class OrderTransformationCalculationController : AbstractResultController
                 { "iterationsCount", iterationsCount }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

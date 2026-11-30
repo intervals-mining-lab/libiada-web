@@ -16,7 +16,7 @@ using Libiada.Web.Helpers;
 using Libiada.Web.Math;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The local calculation controller.
@@ -72,7 +72,7 @@ public class LocalCalculationController : AbstractResultController
                                       .AddGroups()
                                       .AddCharacteristicsData(CharacteristicCategory.Full)
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -275,7 +275,7 @@ public class LocalCalculationController : AbstractResultController
                 { "aggregators", Extensions.EnumExtensions.GetSelectList<Aggregator>() }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 

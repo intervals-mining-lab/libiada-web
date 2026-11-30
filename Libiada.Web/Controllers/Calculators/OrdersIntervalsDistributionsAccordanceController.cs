@@ -6,7 +6,7 @@ using Libiada.Database.Tasks;
 using Libiada.SequenceGenerator;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// Calculates accordance of orders to intervals distributions.
@@ -121,7 +121,7 @@ public class OrdersIntervalsDistributionsAccordanceController : AbstractResultCo
                 { "linkList", linksList }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

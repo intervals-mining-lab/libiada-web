@@ -12,7 +12,7 @@ using Libiada.Web.Extensions;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using System.Net.Http;
 using System.Text;
@@ -78,7 +78,7 @@ public class SubsequencesDistributionController : AbstractResultController
                                       .AddGroups(onlyGenetic: true)
                                       .AddFeatures()
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -168,7 +168,7 @@ public class SubsequencesDistributionController : AbstractResultController
                                 { "attributeValues", allAttributeValues.Select(sa => new { attribute = sa.AttributeId, value = sa.Value }) }
                             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 
@@ -212,11 +212,11 @@ public class SubsequencesDistributionController : AbstractResultController
 
             string requestResult = response.Content.ReadAsStringAsync().Result;
 
-            return JsonConvert.SerializeObject(new { Status = "Success", Result = requestResult });
+            return JsonSerializer.Serialize(new { Status = "Success", Result = requestResult });
         }
         catch (Exception ex)
         {
-            return JsonConvert.SerializeObject(new { Status = "Error", ex.Message });
+            return JsonSerializer.Serialize(new { Status = "Error", ex.Message });
         }
     }
 }

@@ -6,7 +6,7 @@ using Libiada.Database.Models.Repositories.Sequences;
 using Libiada.Database.Tasks;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 public class GenBankAccessionVersionUpdateCheckerController : AbstractResultController
 {
@@ -86,7 +86,7 @@ public class GenBankAccessionVersionUpdateCheckerController : AbstractResultCont
                 sequenceData.RemoteName = searchResult.Title;
                 sequenceData.RemoteOrganism = searchResult.Organism;
                 sequenceData.RemoteUpdateDate = searchResult.UpdateDate.ToString(OutputFormats.DateFormat);
-                sequenceData.Updated = sequenceData.LocalUpdateDateTime <= searchResult.UpdateDate || sequenceData.RemoteVersion > sequenceData.LocalVersion;
+                sequenceData.Updated = DateOnly.FromDateTime(sequenceData.LocalUpdateDateTime.Date) <= searchResult.UpdateDate || sequenceData.RemoteVersion > sequenceData.LocalVersion;
                 sequenceData.NameUpdated = !(sequenceData.Name.Contains(searchResult.Title) && sequenceData.Name.Contains(searchResult.Organism));
             }
 
@@ -101,7 +101,7 @@ public class GenBankAccessionVersionUpdateCheckerController : AbstractResultCont
                 }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

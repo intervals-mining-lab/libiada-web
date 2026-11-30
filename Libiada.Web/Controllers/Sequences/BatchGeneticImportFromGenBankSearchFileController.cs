@@ -10,7 +10,7 @@ using Libiada.Database.Models.Repositories.Sequences;
 using Libiada.Database.Tasks;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 [Authorize(Roles = "Admin")]
 public class BatchGeneticImportFromGenBankSearchFileController : AbstractResultController
@@ -54,14 +54,14 @@ public class BatchGeneticImportFromGenBankSearchFileController : AbstractResultC
             if (filterMinLength)
             {
                 accessions = filterMaxLength ?
-                    NcbiHelper.GetIdsFromNcbiSearchResults(searchResults, importPartial, minLength, maxLength) :
-                    NcbiHelper.GetIdsFromNcbiSearchResults(searchResults, importPartial, minLength);
+                    NcbiResponseParser.GetIdsFromNcbiSearchResults(searchResults, importPartial, minLength, maxLength) :
+                    NcbiResponseParser.GetIdsFromNcbiSearchResults(searchResults, importPartial, minLength);
             }
             else
             {
                 accessions = filterMaxLength ?
-                    NcbiHelper.GetIdsFromNcbiSearchResults(searchResults, importPartial, 1, maxLength) :
-                    NcbiHelper.GetIdsFromNcbiSearchResults(searchResults, importPartial);
+                    NcbiResponseParser.GetIdsFromNcbiSearchResults(searchResults, importPartial, 1, maxLength) :
+                    NcbiResponseParser.GetIdsFromNcbiSearchResults(searchResults, importPartial);
             }
             accessions = accessions.Distinct().Select(a => a.Split('.')[0]).ToArray();
             List<ResearchObjectImportResult> importResults = new(accessions.Length);
@@ -156,7 +156,7 @@ public class BatchGeneticImportFromGenBankSearchFileController : AbstractResultC
 
             var result = new Dictionary<string, object> { { "result", importResults } };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 

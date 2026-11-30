@@ -332,7 +332,7 @@ public class ViewDataBuilder(IDbContextFactory<LibiadaDatabaseEntities> dbFactor
     {
 
         List<CharacteristicSelectListItem> characteristicTypes;
-        var characteristicsDictionary = new Dictionary<(short, short, short), short>();
+        var characteristicsDictionary = new Dictionary<string, short>();
 
         switch (characteristicsCategory)
         {
@@ -343,10 +343,9 @@ public class ViewDataBuilder(IDbContextFactory<LibiadaDatabaseEntities> dbFactor
                 var fullCharacteristics = fullCharacteristicModelRepository.CharacteristicLinks;
                 foreach (var characteristic in fullCharacteristics)
                 {
-                    characteristicsDictionary.Add(((short)characteristic.FullCharacteristic,
-                                                   (short)characteristic.Link,
-                                                   (short)characteristic.ArrangementType),
-                                                  characteristic.Id);
+                    characteristicsDictionary.Add(
+                        $"({(short)characteristic.FullCharacteristic}, {(short)characteristic.Link}, {(short)characteristic.ArrangementType})",
+                        characteristic.Id);
                 }
 
                 break;
@@ -357,10 +356,9 @@ public class ViewDataBuilder(IDbContextFactory<LibiadaDatabaseEntities> dbFactor
                 var congenericCharacteristics = congenericCharacteristicModelRepository.CharacteristicLinks;
                 foreach (var characteristic in congenericCharacteristics)
                 {
-                    characteristicsDictionary.Add(((short)characteristic.CongenericCharacteristic,
-                                                   (short)characteristic.Link,
-                                                   (short)characteristic.ArrangementType),
-                                                  characteristic.Id);
+                    characteristicsDictionary.Add(
+                        $"({(short)characteristic.CongenericCharacteristic}, {(short)characteristic.Link}, {(short)characteristic.ArrangementType})",
+                        characteristic.Id);
                 }
 
                 break;
@@ -371,7 +369,9 @@ public class ViewDataBuilder(IDbContextFactory<LibiadaDatabaseEntities> dbFactor
                 var accordanceCharacteristics = accordanceCharacteristicModelRepository.CharacteristicLinks;
                 foreach (var characteristic in accordanceCharacteristics)
                 {
-                    characteristicsDictionary.Add(((short)characteristic.AccordanceCharacteristic, (short)characteristic.Link, 0), characteristic.Id);
+                    characteristicsDictionary.Add(
+                        $"({(short)characteristic.AccordanceCharacteristic}, {(short)characteristic.Link}, 0)",
+                        characteristic.Id);
                 }
 
                 break;
@@ -382,7 +382,9 @@ public class ViewDataBuilder(IDbContextFactory<LibiadaDatabaseEntities> dbFactor
                 var binaryCharacteristics = binaryCharacteristicModelRepository.CharacteristicLinks;
                 foreach (var characteristic in binaryCharacteristics)
                 {
-                    characteristicsDictionary.Add(((short)characteristic.BinaryCharacteristic, (short)characteristic.Link, 0), characteristic.Id);
+                    characteristicsDictionary.Add(
+                        $"({(short)characteristic.BinaryCharacteristic}, {(short)characteristic.Link}, 0)",
+                        characteristic.Id);
                 }
 
                 break;

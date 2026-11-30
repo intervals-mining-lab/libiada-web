@@ -11,7 +11,7 @@ using Libiada.Database.Models.Repositories.Sequences;
 using Libiada.Database.Tasks;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 [Authorize(Roles = "Admin")]
 public class BatchGeneticImportFromGenBankSearchQueryController : AbstractResultController
@@ -157,7 +157,7 @@ public class BatchGeneticImportFromGenBankSearchQueryController : AbstractResult
 
             var result = new Dictionary<string, object> { { "result", importResults } };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 

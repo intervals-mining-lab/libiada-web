@@ -9,7 +9,7 @@ using Libiada.SequenceGenerator;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// Calculates distribution of sequences by order.
@@ -45,7 +45,7 @@ public class OrderCalculationController : AbstractResultController
     {
         Dictionary<string, object> viewData = viewDataBuilder.AddCharacteristicsData(CharacteristicCategory.Full)
                                                              .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -126,7 +126,7 @@ public class OrderCalculationController : AbstractResultController
                 { "characteristicsList", characteristicsList }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

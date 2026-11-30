@@ -27,41 +27,41 @@
             </thead>
             <tbody>
                 <tr ng-repeat="similarSubsequence in ::similarSubsequences"
-                    ng-init="first = firstSequenceSubsequences[similarSubsequence.Item1]; second = secondSequenceSubsequences[similarSubsequence.Item2]">
+                    ng-init="first = firstSequenceSubsequences[similarSubsequence.FirstSequenceIndex]; second = secondSequenceSubsequences[similarSubsequence.SecondSequenceIndex]">
                     <td ng-bind="::features[first.FeatureId]" />
                     <td>
                         <ul class="list-unstyled">
-                            <li ng-repeat="attribute in ::firstSequenceAttributes[similarSubsequence.Item1]">
+                            <li ng-repeat="attribute in ::firstSequenceAttributes[similarSubsequence.FirstSequenceIndex]">
                                 {{::attributes[attribute.AttributeId]}}: {{::attribute.Value}}
                             </li>
                         </ul>
                     </td>
                     <td>
                         <ul class="list-unstyled">
-                            <li ng-repeat="start in ::first.Starts" ng-bind="::start"></li>
+                            <li ng-repeat="start in ::first.Starts track by $index" ng-bind="::start"></li>
                         </ul>
                     </td>
                     <td>
                         <ul class="list-unstyled">
-                            <li ng-repeat="length in ::first.Lengths" ng-bind="::length"></li>
+                            <li ng-repeat="length in ::first.Lengths track by $index" ng-bind="::length"></li>
                         </ul>
                     </td>
                     <td ng-bind="::features[second.FeatureId]"></td>
                     <td>
                         <ul class="list-unstyled">
-                            <li ng-repeat="attribute in ::secondSequenceAttributes[similarSubsequence.Item2]">
+                            <li ng-repeat="attribute in ::secondSequenceAttributes[similarSubsequence.SecondSequenceIndex]">
                                 {{::attributes[attribute.AttributeId]}}: {{::attribute.Value}}
                             </li>
                         </ul>
                     </td>
                     <td>
                         <ul class="list-unstyled">
-                            <li ng-repeat="start in ::second.Starts" ng-bind="::start"></li>
+                            <li ng-repeat="start in ::second.Starts track by $index" ng-bind="::start"></li>
                         </ul>
                     </td>
                     <td>
                         <ul class="list-unstyled">
-                            <li ng-repeat="length in ::second.Lengths" ng-bind="::length"></li>
+                            <li ng-repeat="length in ::second.Lengths track by $index" ng-bind="::length"></li>
                         </ul>
                     </td>
                 </tr>

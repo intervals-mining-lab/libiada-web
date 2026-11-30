@@ -10,7 +10,7 @@ interface SubsequencesSimilarityResultData {
     similarity: number;
     firstSequenceSimilarity: number;
     secondSequenceSimilarity: number;
-    similarSubsequences: { Item1: number, Item2: number }[];
+    similarSubsequences: { FirstSequenceIndex: number, SecondSequenceIndex: number }[];
     firstSequenceSubsequences: SubsequenceData[];
     secondSequenceSubsequences: SubsequenceData[];
     features: { [name: number]: string };

@@ -1,9 +1,10 @@
 ﻿namespace Libiada.Web.Controllers.Calculators;
 
+using Libiada.Database.Models.Calculators;
 using Libiada.Database.Tasks;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// Calculates distribution of sequences by order.
@@ -61,7 +62,7 @@ public class OrderTransformationVisualizationController : AbstractResultControll
 
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

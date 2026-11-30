@@ -4,7 +4,7 @@ using Libiada.Web.Extensions;
 using Libiada.Web.Helpers;
 using Libiada.Web.Models.CalculatorsData;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The sequence groups controller.
@@ -80,7 +80,7 @@ public class SequenceGroupsController : Controller
                                       .AddGroups()
                                       .AddSequenceGroupTypes()
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -170,7 +170,7 @@ public class SequenceGroupsController : Controller
         SelectListItemWithNature groupSelectListItem = groups.Single(g => g.Value == groupValue);
         viewData["groupIndex"] = Array.IndexOf(groups, groupSelectListItem);
 
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
 
         return View(sequenceGroup);
     }

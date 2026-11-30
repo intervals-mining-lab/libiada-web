@@ -11,7 +11,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The order transformation calculation controller.
@@ -60,7 +60,7 @@ public class OrderTransformationCharacteristicsDynamicVisualizationController : 
                                                          .AddGroups()
                                                          .AddCharacteristicsData(CharacteristicCategory.Full)
                                                          .Build();
-        ViewBag.data = JsonConvert.SerializeObject(data);
+        ViewBag.data = JsonSerializer.Serialize(data);
         return View();
     }
 
@@ -162,7 +162,7 @@ public class OrderTransformationCharacteristicsDynamicVisualizationController : 
                                  { "iterationsCount", iterationsCount }
                              };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

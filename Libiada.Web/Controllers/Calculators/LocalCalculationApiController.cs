@@ -10,7 +10,7 @@ using Libiada.Database.Models.Repositories.Catalogs;
 using Libiada.Database.Models.Repositories.Sequences;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The local calculation web api controller.
@@ -85,7 +85,7 @@ public class LocalCalculationApiController : ControllerBase
     /// The aggregator.
     /// </param>
     /// <returns>
-    /// Json containing similarity matrix as <see cref="T:double[,]"/>.
+    /// Json containing similarity matrix as <see cref="T:double[][]"/> and input params.
     /// </returns>
     [HttpGet]
     public ActionResult<Dictionary<string, object>> CalculateLocalCharacteristicsSimilarityMatrix(
@@ -96,9 +96,11 @@ public class LocalCalculationApiController : ControllerBase
     {
         string data = taskManager.GetTaskData(taskId);
 
-        var characteristicsObject = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(data);
-        var characteristics = characteristicsObject["characteristics"];
-        LocalCharacteristicsData[] chars = characteristics.ToObject<LocalCharacteristicsData[]>();
+        using JsonDocument taskData = JsonDocument.Parse(data);
+        LocalCharacteristicsData[] chars = taskData.RootElement
+                                                   .GetProperty("characteristics")
+                                                   .Deserialize<LocalCharacteristicsData[]>()
+                                               ?? throw new JsonException($"Task data does not contain characteristics. Task id: {taskId}.");
 
         double[][] series = new double[chars.Length][];
 
@@ -116,7 +118,7 @@ public class LocalCalculationApiController : ControllerBase
             calculatorsFactory.GetDistanceCalculator(distanceCalculator),
             aggregatorsFactory.GetAggregator(aggregator));
 
-        // Using array of arrays instead of 2d array 
+        // Using array of arrays instead of 2d array
         // because json serializer does not support
         // multidimensional arrays serialization
         // TODO: try to fix this

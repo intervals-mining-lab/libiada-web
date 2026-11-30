@@ -8,7 +8,7 @@ using Libiada.Web.Tasks;
 
 using Microsoft.EntityFrameworkCore;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 [Authorize(Roles = "Admin")]
 public class BatchImagesImportController : AbstractResultController
@@ -96,7 +96,7 @@ public class BatchImagesImportController : AbstractResultController
 
             var result = new Dictionary<string, object> { { "result", importResults } };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
 
         });
     }

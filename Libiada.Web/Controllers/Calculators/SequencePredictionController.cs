@@ -10,7 +10,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using System.Globalization;
 
@@ -60,7 +60,7 @@ public class SequencePredictionController : AbstractResultController
                                       .AddGroups()
                                       .AddCharacteristicsData(CharacteristicCategory.Full)
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -135,7 +135,7 @@ public class SequencePredictionController : AbstractResultController
 
             return new Dictionary<string, string>
             {
-                { "data", JsonConvert.SerializeObject(result) }
+                { "data", JsonSerializer.Serialize(result) }
             };
         });
     }
@@ -198,14 +198,14 @@ public class SequencePredictionController : AbstractResultController
     }
 
     [NonAction]
-    private ComposedSequence Copy(ComposedSequence source, ComposedSequence destanation)
+    private ComposedSequence Copy(ComposedSequence source, ComposedSequence destination)
     {
-        int commonLength = System.Math.Min(source.Length, destanation.Length);
+        int commonLength = System.Math.Min(source.Length, destination.Length);
         for (int i = 0; i < commonLength; i++)
         {
-            destanation.Set(source.Get(i), i);
+            destination.Set(source.Get(i), i);
         }
-        return destanation;
+        return destination;
     }
 
     [NonAction]
@@ -244,11 +244,8 @@ public class SequencePredictionController : AbstractResultController
 
                 if (delta < accuracy)
                 {
-                    contenderValues.Add(delta, new ContenderValue
-                    {
-                        CurrentAverageRemoteness = currentAvgRemoteness,
-                        PredictedWord = SubSequence(currentPrediction, wordPositionStart, i)
-                    });
+                    ComposedSequence PredictedWord = SubSequence(currentPrediction, wordPositionStart, i);
+                    contenderValues.Add(delta, new ContenderValue(currentAvgRemoteness, PredictedWord));
                     isFound = true;
                 }
             }
@@ -306,9 +303,5 @@ public class SequencePredictionController : AbstractResultController
         return (double)count / (second.Length - startIndex);
     }
 
-    private struct ContenderValue
-    {
-        public double CurrentAverageRemoteness;
-        public ComposedSequence PredictedWord;
-    }
+    private record struct ContenderValue(double CurrentAverageRemoteness, ComposedSequence PredictedWord);
 }

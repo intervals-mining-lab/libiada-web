@@ -1,6 +1,6 @@
 ﻿namespace Libiada.Web.Helpers;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using System.Diagnostics;
 
@@ -44,7 +44,7 @@ public class PushNotificationHelper : IPushNotificationHelper
                 string endpoint = subscriber.Endpoint;
                 string p256dh = subscriber.P256dh;
                 string auth = subscriber.Auth;
-                string payload = JsonConvert.SerializeObject(data);
+                string payload = JsonSerializer.Serialize(data);
 
                 var subscription = new PushSubscription(endpoint, p256dh, auth);
                 var options = new Dictionary<string, object>()

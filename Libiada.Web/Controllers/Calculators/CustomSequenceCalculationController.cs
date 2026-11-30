@@ -13,7 +13,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using SkiaSharp;
 
@@ -56,7 +56,7 @@ public class CustomSequenceCalculationController : AbstractResultController
         var viewData = viewDataBuilder.AddCharacteristicsData(CharacteristicCategory.Full)
                                       .AddImageTransformers()
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -220,7 +220,7 @@ public class CustomSequenceCalculationController : AbstractResultController
                 { "characteristicsList", characteristicsList }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 

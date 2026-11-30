@@ -7,7 +7,8 @@ using Libiada.Web.Extensions;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 /// <summary>
 /// The research objects controller.
@@ -112,9 +113,9 @@ public class ResearchObjectsController : SequencesResearchObjectsController
                 { "sequenceType", researchObject.SequenceType.ToString("d") }
             };
 
-        ViewBag.data = JsonConvert.SerializeObject(data, new JsonSerializerSettings()
+        ViewBag.data = JsonSerializer.Serialize(data, new JsonSerializerOptions
         {
-            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+            ReferenceHandler = ReferenceHandler.IgnoreCycles
         });
 
         return View(researchObject);
@@ -155,7 +156,7 @@ public class ResearchObjectsController : SequencesResearchObjectsController
                 { "sequenceType", researchObject.SequenceType.ToString("d") }
             };
 
-        ViewBag.data = JsonConvert.SerializeObject(data);
+        ViewBag.data = JsonSerializer.Serialize(data);
         return View(researchObject);
 
     }

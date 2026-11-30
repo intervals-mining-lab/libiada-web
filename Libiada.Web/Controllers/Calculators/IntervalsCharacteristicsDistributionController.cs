@@ -10,7 +10,7 @@ using Libiada.SequenceGenerator;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// Calculates accordance of orders by intervals distributions.
@@ -46,7 +46,7 @@ public class IntervalsCharacteristicsDistributionController : AbstractResultCont
     {
         Dictionary<string, object> viewData = viewDataBuilder.AddCharacteristicsData(CharacteristicCategory.Full)
                                                              .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -163,7 +163,7 @@ public class IntervalsCharacteristicsDistributionController : AbstractResultCont
                 { "characteristicsIndex", index }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

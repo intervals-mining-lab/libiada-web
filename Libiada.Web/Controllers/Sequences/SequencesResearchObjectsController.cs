@@ -9,7 +9,7 @@ using Libiada.Web.Extensions;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using System.ComponentModel;
 
@@ -64,7 +64,7 @@ public abstract class SequencesResearchObjectsController : AbstractResultControl
                                       .AddTranslators()
                                       .AddTrajectories()
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -190,7 +190,7 @@ public abstract class SequencesResearchObjectsController : AbstractResultControl
                 string? multisequenceName = db.Multisequences.SingleOrDefault(ms => ms.Id == sequence.ResearchObject.MultisequenceId)?.Name;
                 var result = new ImportResult(sequence, precision, multisequenceName);
 
-                return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+                return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
             }
             catch (Exception)
             {
@@ -228,70 +228,70 @@ public abstract class SequencesResearchObjectsController : AbstractResultControl
         /// <summary>
         /// The name.
         /// </summary>
-        public readonly string Name;
+        public string Name { get; }
 
         /// <summary>
         /// The description.
         /// </summary>
-        public readonly string? Description;
+        public string? Description { get; }
 
         /// <summary>
         /// The nature.
         /// </summary>
-        public readonly string Nature;
+        public string Nature { get; }
 
         /// <summary>
         /// The notation of the imported sequence.
         /// </summary>
-        public readonly string Notation;
+        public string Notation { get; }
 
         /// <summary>
         /// The group.
         /// </summary>
-        public readonly string Group;
+        public string Group { get; }
 
         /// <summary>
         /// The sequence type.
         /// </summary>
-        public readonly string SequenceType;
+        public string SequenceType { get; }
 
         /// <summary>
         /// The remote id.
         /// </summary>
-        public readonly string? RemoteId;
+        public string? RemoteId { get; }
 
         /// <summary>
         /// The language.
         /// </summary>
-        public readonly string? Language;
+        public string? Language { get; }
 
         /// <summary>
         /// Flag indicating if sequence is in original language.
         /// </summary>
-        public readonly bool? Original;
+        public bool? Original { get; }
 
         /// <summary>
         /// The translator.
         /// </summary>
-        public readonly string? Translator;
+        public string? Translator { get; }
 
         /// <summary>
         /// Flag indicating if sequence is partial.
         /// </summary>
-        public readonly bool? Partial;
+        public bool? Partial { get; }
 
         /// <summary>
         /// The precision.
         /// </summary>
-        public readonly double? Precision;
+        public double? Precision { get; }
 
-        public readonly string? MultisequenceName;
+        public string? MultisequenceName { get; }
 
-        public readonly int? MultisequenceNumber;
+        public int? MultisequenceNumber { get; }
 
-        public readonly string? CollectionCountry;
+        public string? CollectionCountry { get; }
 
-        public readonly DateOnly? CollectionDate;
+        public DateOnly? CollectionDate { get; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ImportResult"/> struct.

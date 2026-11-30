@@ -9,7 +9,7 @@ using Libiada.Web.Tasks;
 
 using Microsoft.EntityFrameworkCore;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 [Authorize(Roles = "Admin")]
 public class BatchPoemsImportController : AbstractResultController
@@ -30,7 +30,7 @@ public class BatchPoemsImportController : AbstractResultController
         {
             { "notations", new [] { Notation.Letters, Notation.Consonance }.ToSelectListWithNature() }
         };
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -114,7 +114,7 @@ public class BatchPoemsImportController : AbstractResultController
 
             var result = new Dictionary<string, object> { { "result", importResults } };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
 
         });
     }

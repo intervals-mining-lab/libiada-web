@@ -35,10 +35,10 @@ export default function SubsequencesComparerResultController() {
                 elements[i].filtersVisible = [];
                 for (let j = 0; j < $scope.filters.length; j++) {
                     let filterValue = $scope.filters[j].value.toUpperCase();
-                    let firstSubsequenceIndex = elements[i].Item1;
+                    let firstSubsequenceIndex = elements[i].FirstSubsequenceIndex ?? elements[i].Item1;
                     let firstVisible = $scope.isAttributeEqual($scope.firstResearchObjectIndex, firstSubsequenceIndex, "product", filterValue);
                     firstVisible = firstVisible || $scope.isAttributeEqual($scope.firstResearchObjectIndex, firstSubsequenceIndex, "locus_tag", filterValue);
-                    let secondSubsequenceIndex = elements[i].Item2;
+                    let secondSubsequenceIndex = elements[i].SecondSubsequenceIndex ?? elements[i].Item2;
                     let secondVisible = $scope.isAttributeEqual($scope.secondResearchObjectIndex, secondSubsequenceIndex, "product", filterValue);
                     secondVisible = secondVisible || $scope.isAttributeEqual($scope.secondResearchObjectIndex, secondSubsequenceIndex, "locus_tag", filterValue);
                     elements[i].filtersVisible.push(firstVisible || secondVisible);

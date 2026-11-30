@@ -11,7 +11,7 @@ using Libiada.Web.Extensions;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 
 /// <summary>
@@ -78,7 +78,7 @@ public class ClusterizationController : AbstractResultController
                                       .AddCharacteristicsData(CharacteristicCategory.Full)
                                       .Build();
         viewData.Add("clusterizatorsTypes", Enum.GetValues<ClusterizationType>().ToSelectList());
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -229,7 +229,7 @@ public class ClusterizationController : AbstractResultController
                 { "sequenceGroups", sequenceGroupsSelectlist }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

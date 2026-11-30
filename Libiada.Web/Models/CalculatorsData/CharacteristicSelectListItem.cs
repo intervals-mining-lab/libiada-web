@@ -8,12 +8,12 @@ public class CharacteristicSelectListItem : SelectListItem
     /// <summary>
     /// The characteristic links.
     /// </summary>
-    public readonly List<SelectListItem> Links;
+    public List<SelectListItem> Links { get; }
 
     /// <summary>
     /// The arrangement types.
     /// </summary>
-    public readonly List<SelectListItem> ArrangementTypes;
+    public List<SelectListItem> ArrangementTypes { get; }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CharacteristicSelectListItem"/> class.

@@ -5,7 +5,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using Segmenter.PoemsSegmenter;
 
@@ -40,7 +40,7 @@ public class PoemSegmentationController : AbstractResultController
                                   .AddSequenceTypes()
                                   .AddGroups()
                                   .Build();
-        ViewBag.data = JsonConvert.SerializeObject(data);
+        ViewBag.data = JsonSerializer.Serialize(data);
         return View();
     }
 
@@ -75,7 +75,7 @@ public class PoemSegmentationController : AbstractResultController
                 {"poemName", sequenceName}
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }

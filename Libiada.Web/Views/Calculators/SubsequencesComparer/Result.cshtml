@@ -100,35 +100,35 @@
                         <br />
                         First sequence: <b> {{researchObjectsNames[firstResearchObjectIndex]}} </b>
                         <br />
-                        Feature: {{features[characteristics[firstResearchObjectIndex][equalElement.Item1].FeatureId]}}
+                        Feature: {{features[characteristics[firstResearchObjectIndex][equalElement.FirstSubsequenceIndex || equalElement.Item1].FeatureId]}}
                         <br />
-                        Positions = {{characteristics[firstResearchObjectIndex][equalElement.Item1].Starts.join(', ')}}
+                        Positions = {{characteristics[firstResearchObjectIndex][equalElement.FirstSubsequenceIndex || equalElement.Item1].Starts.join(', ')}}
                         <br />
-                        Lengths = {{characteristics[firstResearchObjectIndex][equalElement.Item1].Lengths.join(', ')}}
+                        Lengths = {{characteristics[firstResearchObjectIndex][equalElement.FirstSubsequenceIndex || equalElement.Item1].Lengths.join(', ')}}
                         <br />
-                        <div ng-repeat="attributeId in characteristics[firstResearchObjectIndex][equalElement.Item1].Attributes">
+                        <div ng-repeat="attributeId in characteristics[firstResearchObjectIndex][equalElement.FirstSubsequenceIndex || equalElement.Item1].Attributes">
                             {{attributes[attributeValues[attributeId].attribute]}} = {{attributeValues[attributeId].value}}
                         </div>
-                        <i> Characteristic value = {{characteristics[firstResearchObjectIndex][equalElement.Item1].CharacteristicsValues[0]}} </i>
+                        <i> Characteristic value = {{characteristics[firstResearchObjectIndex][equalElement.FirstSubsequenceIndex || equalElement.Item1].CharacteristicsValues[0]}} </i>
                         <br />
                         <br />
                         Second sequence: <b> {{researchObjectsNames[secondResearchObjectIndex]}} </b>
                         <br />
-                        Feature: {{features[characteristics[secondResearchObjectIndex][equalElement.Item2].FeatureId]}}
+                        Feature: {{features[characteristics[secondResearchObjectIndex][equalElement.SecondSubsequenceIndex || equalElement.Item2].FeatureId]}}
                         <br />
-                        Positions = {{characteristics[secondResearchObjectIndex][equalElement.Item2].Starts.join(', ')}}
+                        Positions = {{characteristics[secondResearchObjectIndex][equalElement.SecondSubsequenceIndex || equalElement.Item2].Starts.join(', ')}}
                         <br />
-                        Lengths = {{characteristics[secondResearchObjectIndex][equalElement.Item2].Lengths.join(', ')}}
+                        Lengths = {{characteristics[secondResearchObjectIndex][equalElement.SecondSubsequenceIndex || equalElement.Item2].Lengths.join(', ')}}
                         <br />
-                        <div ng-repeat="attributeId in characteristics[secondResearchObjectIndex][equalElement.Item2].Attributes">
+                        <div ng-repeat="attributeId in characteristics[secondResearchObjectIndex][equalElement.SecondSubsequenceIndex || equalElement.Item2].Attributes">
                             {{attributes[attributeValues[attributeId].attribute]}} = {{attributeValues[attributeId].value}}
                         </div>
-                        <i> Characteristic value = {{characteristics[secondResearchObjectIndex][equalElement.Item2].CharacteristicsValues[0]}} </i>
+                        <i> Characteristic value = {{characteristics[secondResearchObjectIndex][equalElement.SecondSubsequenceIndex || equalElement.Item2].CharacteristicsValues[0]}} </i>
                         <br />
                         <br />
-                        <i> Absolute difference = {{characteristics[firstResearchObjectIndex][equalElement.Item1].CharacteristicsValues[0] - characteristics[secondResearchObjectIndex][equalElement.Item2].CharacteristicsValues[0] | makePositive}}</i>
+                        <i> Absolute difference = {{characteristics[firstResearchObjectIndex][equalElement.FirstSubsequenceIndex || equalElement.Item1].CharacteristicsValues[0] - characteristics[secondResearchObjectIndex][equalElement.SecondSubsequenceIndex || equalElement.Item2].CharacteristicsValues[0] | makePositive}}</i>
                         <br />
-                        <i> Percentage difference = {{equalElement.Item3 * 100}}%</i>
+                        <i> Percentage difference = {{(equalElement.Difference || equalElement.Item3) * 100}}%</i>
                         <div class="card">
                             <div class="card-header">
                                 <button type="button"
@@ -167,7 +167,7 @@
                                         <div class="offset-md-2 col-md-10">
                                             <input type="button"
                                                    class="btn btn-secondary"
-                                                   ng-click="calculateLocalCharacteristics(characteristics[firstResearchObjectIndex][equalElement.Item1].Id, characteristics[secondResearchObjectIndex][equalElement.Item2].Id, $index)"
+                                                   ng-click="calculateLocalCharacteristics(characteristics[firstResearchObjectIndex][equalElement.FirstSubsequenceIndex || equalElement.Item1].Id, characteristics[secondResearchObjectIndex][equalElement.SecondSubsequenceIndex || equalElement.Item2].Id, $index)"
                                                    value="CalculateLocalCharacteristics" />
                                         </div>
                                     </div>

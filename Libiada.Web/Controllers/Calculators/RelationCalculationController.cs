@@ -11,7 +11,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The relation calculation controller.
@@ -76,7 +76,7 @@ public class RelationCalculationController : AbstractResultController
                                       .AddGroups()
                                       .AddCharacteristicsData(CharacteristicCategory.Binary)
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -220,7 +220,7 @@ public class RelationCalculationController : AbstractResultController
                 result.Add("elements", elements.Select(e => new { Name = e.Name ?? e.Value, e.Id }));
             }
 
-            string json = JsonConvert.SerializeObject(result);
+            string json = JsonSerializer.Serialize(result);
 
             return new Dictionary<string, string> { { "data", json } };
         });

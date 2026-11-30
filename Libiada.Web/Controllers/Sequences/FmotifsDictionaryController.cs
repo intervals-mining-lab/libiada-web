@@ -4,7 +4,7 @@ using Libiada.Core.Core.SimpleTypes;
 using Libiada.Database.Tasks;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The Fmotifs dictionary controller.
@@ -122,7 +122,7 @@ public class FmotifsDictionaryController : AbstractResultController
             { "fmotifsCounts", fmotifsCounts },
             { "sequentialTransfer", musicSequence.SequentialTransfer }
         };
-        ViewBag.data = JsonConvert.SerializeObject(new Dictionary<string, object> { { "data", result } });
+        ViewBag.data = JsonSerializer.Serialize(new Dictionary<string, object> { { "data", result } });
         return View(musicSequence);
     }
 
@@ -191,7 +191,7 @@ public class FmotifsDictionaryController : AbstractResultController
         { "sequentialTransfer", musicSequence.SequentialTransfer }
     };
 
-        ViewBag.data = JsonConvert.SerializeObject(new Dictionary<string, object> { { "data", result } });
+        ViewBag.data = JsonSerializer.Serialize(new Dictionary<string, object> { { "data", result } });
         return View(musicSequence);
     }
 

@@ -13,12 +13,12 @@ using Libiada.Database.Models.Repositories.Sequences;
 using Libiada.Database.Tasks;
 using Libiada.Web.Extensions;
 using Libiada.Web.Helpers;
+using Libiada.Web.Models;
 using Libiada.Web.Models.CalculatorsData;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
-
 using System.Globalization;
+using System.Text.Json;
 
 /// <summary>
 /// The subsequences comparer controller.
@@ -75,7 +75,7 @@ public class SubsequencesComparerController : AbstractResultController
                                       .AddGroups(onlyGenetic: true)
                                       .AddFeatures()
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -203,11 +203,11 @@ public class SubsequencesComparerController : AbstractResultController
             List<(int firstSubsequenceIndex, int secondSubsequenceIndex, double difference)>[,] similarityMatrix =
                 FillSimilarityMatrix(researchObjectsCount, similarPairs);
 
-            object[,] similarities = Similarities(similarityMatrix, characteristics, researchObjectsCount);
+            SimilarityData[][] similarities = Similarities(similarityMatrix, characteristics, researchObjectsCount);
 
             List<((int researchObjectIndex, int subsequenceIndex) firstSequence, (int researchObjectIndex, int subsequenceIndex) secondSequence, double difference)> filteredSimilarPairs;
             List<(int firstSubsequenceIndex, int secondSubsequenceIndex, double difference)>[,] filteredSimilarityMatrix = null;
-            object[,]? filteredSimilarities = null;
+            SimilarityData[][]? filteredSimilarities = null;
 
             if (filterMatrix)
             {
@@ -239,13 +239,42 @@ public class SubsequencesComparerController : AbstractResultController
 
             return new Dictionary<string, string>
             {
-                { "similarityMatrix", JsonConvert.SerializeObject(similarityMatrix) },
-                { "filteredSimilarityMatrix", JsonConvert.SerializeObject(filteredSimilarityMatrix) },
-                { "characteristics", JsonConvert.SerializeObject(characteristics) },
-                { "attributeValues", JsonConvert.SerializeObject(allAttributeValues.Select(sa => new { attribute = sa.AttributeId, value = sa.Value })) },
-                { "data", JsonConvert.SerializeObject(result) }
+                { "similarityMatrix", JsonSerializer.Serialize(ConvertSimilarityMatrix(similarityMatrix)) },
+                { "filteredSimilarityMatrix", JsonSerializer.Serialize(filteredSimilarityMatrix is null ? null : ConvertSimilarityMatrix(filteredSimilarityMatrix)) },
+                { "characteristics", JsonSerializer.Serialize(characteristics) },
+                { "attributeValues", JsonSerializer.Serialize(allAttributeValues.Select(sa => new { attribute = sa.AttributeId, value = sa.Value })) },
+                { "data", JsonSerializer.Serialize(result) }
             };
         });
+    }
+
+    /// <summary>
+    /// Converts the similarity matrix for serialization into json.
+    /// </summary>
+    /// <param name="matrix">
+    /// The similarity matrix as twodimentional array of lists of tuples 
+    /// with subsequences indexes and difference value.
+    /// </param>
+    /// <returns>
+    /// Array of araays of arrays of <see cref="SimilarityMatrixEntry"/> with the same data as input parameter.
+    /// </returns>
+    private static SimilarityMatrixEntry[][][] ConvertSimilarityMatrix(
+        List<(int firstSubsequenceIndex, int secondSubsequenceIndex, double difference)>[,] matrix)
+    {
+        int size = matrix.GetLength(0);
+        var result = new SimilarityMatrixEntry[size][][];
+        for (int i = 0; i < size; i++)
+        {
+            result[i] = new SimilarityMatrixEntry[size][];
+            for (int j = 0; j < size; j++)
+            {
+                result[i][j] = matrix[i, j]
+                    .Select(entry => new SimilarityMatrixEntry(entry.firstSubsequenceIndex, entry.secondSubsequenceIndex, entry.difference))
+                    .ToArray();
+            }
+        }
+
+        return result;
     }
 
     [NonAction]
@@ -344,17 +373,18 @@ public class SubsequencesComparerController : AbstractResultController
     /// The research objects count.
     /// </param>
     /// <returns>
-    /// The <see cref="T:SimilarityData[,]"/>.
+    /// The <see cref="T:SimilarityData[][]"/>.
     /// </returns>
     [NonAction]
-    private SimilarityData[,] Similarities(
+    private SimilarityData[][] Similarities(
         List<(int firstSubsequenceIndex, int secondSubsequenceIndex, double difference)>[,] similarityMatrix,
         SubsequenceData[][] characteristics,
         int researchObjectsCount)
     {
-        SimilarityData[,] similarities = new SimilarityData[researchObjectsCount, researchObjectsCount];
+        SimilarityData[][] similarities = new SimilarityData[researchObjectsCount][];
         for (int i = 0; i < researchObjectsCount; i++)
         {
+            similarities[i] = new SimilarityData[researchObjectsCount];
             for (int j = 0; j < researchObjectsCount; j++)
             {
                 int firstEqualCount = similarityMatrix[i, j]
@@ -415,7 +445,7 @@ public class SubsequencesComparerController : AbstractResultController
                 double formula3 = similarSequencesCharacteristicSum / allSequencesCharacteristicSum;
 
                 const int digits = 5;
-                similarities[i, j] = new SimilarityData
+                similarities[i][j] = new SimilarityData
                 {
                     Formula1 = System.Math.Round(formula1, digits),
                     Formula2 = System.Math.Round(formula2, digits),

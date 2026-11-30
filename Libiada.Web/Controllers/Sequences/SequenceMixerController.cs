@@ -9,7 +9,7 @@ using Libiada.Web.Helpers;
 
 using Microsoft.EntityFrameworkCore;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// The sequence mixer controller.
@@ -74,7 +74,7 @@ public class SequenceMixerController : Controller
                                       .AddSequenceTypes()
                                       .AddGroups()
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 

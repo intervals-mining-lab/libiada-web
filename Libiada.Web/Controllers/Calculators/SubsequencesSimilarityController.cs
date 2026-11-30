@@ -9,7 +9,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using System.Globalization;
 
@@ -74,7 +74,7 @@ public class SubsequencesSimilarityController : AbstractResultController
                                       .AddGroups(onlyGenetic: true)
                                       .AddFeatures()
                                       .Build();
-        ViewBag.data = JsonConvert.SerializeObject(viewData);
+        ViewBag.data = JsonSerializer.Serialize(viewData);
         return View();
     }
 
@@ -155,7 +155,7 @@ public class SubsequencesSimilarityController : AbstractResultController
 
             double difference = double.Parse(maxDifference, CultureInfo.InvariantCulture);
 
-            List<(int, int)> similarSubsequences = [];
+            List<SimilarSubsequences> similarSubsequences = [];
 
             for (int i = 0; i < firstSequenceCharacteristics.Count; i++)
             {
@@ -163,7 +163,7 @@ public class SubsequencesSimilarityController : AbstractResultController
                 {
                     if (System.Math.Abs(firstSequenceCharacteristics[i] - secondSequenceCharacteristics[j]) <= difference)
                     {
-                        similarSubsequences.Add((i, j));
+                        similarSubsequences.Add(new(i, j));
 
                         if (excludeType == "Exclude")
                         {
@@ -199,9 +199,13 @@ public class SubsequencesSimilarityController : AbstractResultController
                 { "secondSequenceAttributes", secondSequenceAttributes }
             };
 
-            string json = JsonConvert.SerializeObject(result);
+            string json = JsonSerializer.Serialize(result);
 
             return new Dictionary<string, string> { { "data", json } };
         });
     }
+
+    private readonly record struct SimilarSubsequences(int FirstSequenceIndex, int SecondSequenceIndex);
 }
+
+

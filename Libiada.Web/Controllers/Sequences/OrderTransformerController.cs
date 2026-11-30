@@ -7,7 +7,7 @@ using Libiada.Database.Tasks;
 using Libiada.Web.Helpers;
 using Libiada.Web.Tasks;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 using EnumExtensions = Core.Extensions.EnumExtensions;
 
@@ -61,7 +61,7 @@ public class OrderTransformerController : AbstractResultController
                                   .AddGroups()
                                   .AddOrderTransformations()
                                   .Build();
-        ViewBag.data = JsonConvert.SerializeObject(data);
+        ViewBag.data = JsonSerializer.Serialize(data);
         return View();
     }
 
@@ -111,7 +111,7 @@ public class OrderTransformerController : AbstractResultController
                 { "iterationsCount", iterationsCount }
             };
 
-            return new Dictionary<string, string> { { "data", JsonConvert.SerializeObject(result) } };
+            return new Dictionary<string, string> { { "data", JsonSerializer.Serialize(result) } };
         });
     }
 }
